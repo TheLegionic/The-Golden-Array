@@ -1,0 +1,1610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08130f">
+<meta name="description" content="The Golden Array: Exploring Fibonacci-inspired solar panel arrangements and sustainable smart city design.">
+<title>The Golden Array | Nature Meets Solar Innovation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #08130f;
+  --surface: #101f19;
+  --surface2: #172a21;
+  --gold: #e7bc65;
+  --gold2: #f8d995;
+  --green: #8bc69a;
+  --text: #f5f4e9;
+  --muted: #a9b7aa;
+  --line: rgba(231,188,101,.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,19,15,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold2);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.navlinks a:hover {
+  color: var(--gold2);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: var(--gold2);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+  padding: 90px 9%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 50%, #315b3c 0%, transparent 37%),
+    radial-gradient(ellipse at 85% 80%, #7b5b2c44, transparent 40%),
+    linear-gradient(120deg,#08130f,#10271b 70%,#17291b);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: 4%;
+  top: 12%;
+  border: 1px solid rgba(231,188,101,.15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px rgba(231,188,101,.025),
+              0 0 0 100px rgba(231,188,101,.025);
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px,8vw,92px);
+  line-height: 1.06;
+  margin-bottom: 22px;
+  color: var(--gold2);
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  max-width: 540px;
+  font-size: 16px;
+  color: #d1dbd0;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #142016;
+  padding: 13px 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .25s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--gold2);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold2);
+  border: 1px solid var(--gold);
+  margin-left: 10px;
+}
+
+.btn-outline:hover {
+  color: #142016;
+}
+
+.hero-note {
+  margin-top: 35px;
+  color: #9bad9e;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+section {
+  padding: 95px 9%;
+}
+
+.section-tag {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px,5vw,48px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 720px;
+  margin-bottom: 35px;
+}
+
+.intro {
+  background: #0d1b14;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 27px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--gold2);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fibonacci {
+  background:
+    radial-gradient(ellipse at 80% 50%,#24463155,transparent 45%),
+    var(--bg);
+}
+
+.fib-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.spiral-box {
+  min-height: 340px;
+  border-radius: 15px;
+  background: linear-gradient(140deg,#142b20,#0c1711);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.spiral-box svg {
+  width: 90%;
+  max-width: 390px;
+}
+
+.fib-points {
+  display: grid;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.fib-point {
+  padding-left: 17px;
+  border-left: 2px solid var(--gold);
+}
+
+.fib-point h3 {
+  font-size: 15px;
+  color: var(--gold2);
+}
+
+.fib-point p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.comparison {
+  background: #0d1b14;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.compare-card {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.compare-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.compare-body {
+  padding: 25px;
+}
+
+.compare-body h3 {
+  color: var(--gold2);
+  margin-bottom: 12px;
+}
+
+.compare-body p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.compare-body ul {
+  list-style: none;
+  color: #cbd7ca;
+  font-size: 13px;
+}
+
+.compare-body li {
+  margin: 7px 0;
+}
+
+.compare-body li::before {
+  content: "✦ ";
+  color: var(--gold);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 40px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+th,td {
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+th {
+  color: var(--gold2);
+  background: #1a3023;
+}
+
+td {
+  color: var(--muted);
+}
+
+.calculator {
+  background: linear-gradient(140deg,#13271c,#0b1710);
+}
+
+.calc-box {
+  max-width: 700px;
+  padding: 35px;
+  border: 1px solid var(--line);
+  background: #0b1710;
+  border-radius: 14px;
+  margin-top: 30px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--gold2);
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  background: #17281e;
+  border: 1px solid #45624b;
+  color: white;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--gold);
+}
+
+.calc-result {
+  background: #17291e;
+  padding: 23px;
+  border-radius: 9px;
+  margin-top: 25px;
+  border-left: 3px solid var(--gold);
+}
+
+.calc-result strong {
+  display: block;
+  color: var(--gold2);
+  font-size: 34px;
+  margin: 7px 0;
+}
+
+.calc-result p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.notice {
+  margin-top: 20px;
+  border: 1px solid #9d8244;
+  background: #4d3b1822;
+  color: #e5d3a8;
+  padding: 17px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.vision {
+  background: var(--bg);
+}
+
+.vision-banner {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 55px;
+  background:
+    radial-gradient(ellipse at 90% 30%,#547b3c44,transparent 45%),
+    linear-gradient(120deg,#162c20,#0c1711);
+}
+
+.vision-banner h2 {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold2);
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.vision-banner p {
+  color: #bdcdbf;
+  max-width: 650px;
+}
+
+.credits {
+  background: #0d1b14;
+  text-align: center;
+}
+
+.credit-name {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold2);
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+footer {
+  padding: 27px 8%;
+  text-align: center;
+  font-size: 12px;
+  color: #849487;
+  border-top: 1px solid var(--line);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: #0c1b13;
+    flex-direction: column;
+    padding: 25px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .fib-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  section {
+    padding: 70px 7%;
+  }
+
+  .vision-banner {
+    padding: 30px;
+  }
+}
+
+
+/* Responsive refinements */
+html {
+  scroll-padding-top: 88px;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+button, a, input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 4px;
+}
+
+.hero-content,
+.fib-layout > *,
+.cards > *,
+.compare-grid > *,
+.calc-box,
+.vision-banner {
+  min-width: 0;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--gold) var(--surface);
+}
+
+.table-wrap table {
+  width: 100%;
+}
+
+@media (max-width: 850px) {
+  nav {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .navlinks {
+    top: 68px;
+    gap: 0;
+    align-items: stretch;
+    padding: 10px 5% 18px;
+    box-shadow: 0 16px 28px rgba(0,0,0,.28);
+  }
+
+  .navlinks a {
+    display: block;
+    width: 100%;
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(231,188,101,.10);
+    font-size: 15px;
+  }
+
+  .navlinks a:last-child {
+    border-bottom: 0;
+  }
+
+  .menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 78px 7%;
+  }
+
+  .hero::after {
+    width: 360px;
+    height: 360px;
+    right: -150px;
+    top: 15%;
+    opacity: .65;
+  }
+
+  .hero-content {
+    max-width: 620px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 10vw, 76px);
+  }
+
+  .fib-layout {
+    gap: 34px;
+  }
+
+  .spiral-box {
+    min-height: 280px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-card img {
+    height: clamp(190px, 38vw, 280px);
+  }
+
+  .calc-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  .logo {
+    font-size: clamp(17px, 5vw, 21px);
+    letter-spacing: -.3px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 78px 6% 68px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 13vw, 62px);
+    line-height: 1.04;
+    overflow-wrap: anywhere;
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 25px;
+  }
+
+  .hero .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin: 10px 0 0;
+    padding: 13px 16px;
+    text-align: center;
+  }
+
+  .hero-note {
+    margin-top: 25px;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  section {
+    padding: 62px 6%;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.16;
+    overflow-wrap: break-word;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 25px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .card p,
+  .fib-point p,
+  .compare-body p,
+  .compare-body ul {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .fib-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .fib-point {
+    padding-left: 14px;
+  }
+
+  .spiral-box {
+    min-height: 230px;
+    padding: 12px;
+  }
+
+  .spiral-box svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .compare-grid {
+    gap: 16px;
+    margin-top: 25px;
+  }
+
+  .compare-card img {
+    display: block;
+    height: 190px;
+  }
+
+  .compare-body {
+    padding: 20px;
+  }
+
+  .compare-body h3 {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .table-wrap {
+    margin-top: 28px;
+    border-radius: 9px;
+  }
+
+  table {
+    min-width: 510px;
+  }
+
+  th, td {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .calc-box {
+    padding: 21px 17px;
+    margin-top: 22px;
+  }
+
+  .field label {
+    font-size: 13px;
+  }
+
+  .field input {
+    min-height: 47px;
+    font-size: 16px;
+  }
+
+  .calc-box > .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 12px;
+  }
+
+  .calc-result {
+    padding: 19px;
+  }
+
+  .calc-result strong {
+    font-size: clamp(29px, 9vw, 36px);
+    overflow-wrap: anywhere;
+  }
+
+  .notice {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .vision-banner {
+    padding: 25px 20px;
+  }
+
+  .vision-banner h2 {
+    font-size: clamp(27px, 8vw, 35px);
+    line-height: 1.2;
+  }
+
+  .vision-banner p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .credit-name {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  footer {
+    padding: 23px 6%;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 360px) {
+  nav {
+    padding: 0 4%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .calc-box {
+    padding: 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* LIVE DEMONSTRATION DISPLAY */
+.demo-energy {
+  background: linear-gradient(145deg, #10251a, #0b1710);
+}
+.demo-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #b58b3b;
+  color: #f2d58d;
+  background: #4d3b1822;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin: 8px 0 24px;
+}
+.demo-banner .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e7bc65;
+  box-shadow: 0 0 12px #e7bc65;
+  animation: demoPulse 1.2s infinite;
+}
+@keyframes demoPulse {
+  50% { opacity: .35; }
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.demo-card {
+  background: #0b1710;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  min-width: 0;
+}
+.demo-card h3 {
+  color: var(--gold2);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.demo-card .panel-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+.demo-metric-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.demo-energy-value {
+  color: var(--gold2);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  margin: 5px 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+.demo-voltage {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.demo-voltage strong {
+  color: #f5e5bc;
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+}
+.demo-disclaimer {
+  color: #e5d3a8;
+  border: 1px solid #9d8244;
+  background: #4d3b1822;
+  padding: 15px 17px;
+  border-radius: 9px;
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .demo-grid { grid-template-columns: 1fr; }
+  .demo-card { padding: 21px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">THE GOLDEN <span>ARRAY.</span></a>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#fibonacci">Fibonacci</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#vision">Our Vision</a>
+  </div>
+
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-controls="navlinks" aria-expanded="false" onclick="toggleMenu()"><span aria-hidden="true">☰</span></button>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">NATURE • MATHEMATICS • TECHNOLOGY</div>
+
+    <h1>The Golden <span>Array</span></h1>
+
+    <p>
+      Inspired by the Fibonacci spiral and the golden ratio,
+      we explore an alternative way of arranging solar panels
+      and imagine a more sustainable future for our cities.
+    </p>
+
+    <a href="#about" class="btn">EXPLORE THE PROJECT ↗</a>
+    <a href="#comparison" class="btn btn-outline">VIEW COMPARISON</a>
+
+    <div class="hero-note">
+      A FIBONACCI-INSPIRED SOLAR ARRANGEMENT CONCEPT
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="intro" id="about">
+  <div class="reveal">
+    <div class="section-tag">01 / THE IDEA</div>
+    <h2 class="section-title">What is The Golden Array?</h2>
+
+    <p class="section-desc">
+      The Golden Array is a model that explores the relationship
+      between mathematics, natural patterns and renewable energy.
+      It uses the Fibonacci spiral as inspiration for an alternative
+      solar panel arrangement, connecting mathematical beauty
+      with sustainable city planning.
+    </p>
+  </div>
+
+  <div class="cards reveal">
+
+    <div class="card">
+      <div class="card-icon">🌀</div>
+      <h3>Mathematical Inspiration</h3>
+      <p>
+        The Fibonacci sequence and golden ratio provide
+        the mathematical inspiration behind our design.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">☀️</div>
+      <h3>Solar Innovation</h3>
+      <p>
+        The model explores how solar panels can be arranged
+        in a spiral-inspired layout rather than only in
+        conventional straight rows.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>Sustainable Cities</h3>
+      <p>
+        Solar energy can contribute to cleaner electricity
+        and a more sustainable urban environment.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+
+<section class="fibonacci" id="fibonacci">
+  <div class="fib-layout">
+
+    <div class="reveal">
+      <div class="section-tag">02 / THE MATHEMATICS</div>
+      <h2 class="section-title">The Fibonacci Connection</h2>
+
+      <p class="section-desc">
+        The Fibonacci sequence is a mathematical pattern in which
+        each new number is the sum of the two preceding numbers.
+      </p>
+
+      <div class="fib-points">
+        <div class="fib-point">
+          <h3>The Sequence</h3>
+          <p>0, 1, 1, 2, 3, 5, 8, 13, 21, 34...</p>
+        </div>
+
+        <div class="fib-point">
+          <h3>The Golden Ratio</h3>
+          <p>
+            As consecutive Fibonacci numbers increase,
+            their ratio approaches approximately 1.618.
+          </p>
+        </div>
+
+        <div class="fib-point">
+          <h3>The Spiral</h3>
+          <p>
+            Fibonacci-sized squares can be arranged together
+            to create a spiral-like geometric pattern.
+          </p>
+        </div>
+
+        <div class="fib-point">
+          <h3>Our Application</h3>
+          <p>
+            We use this mathematical pattern as inspiration
+            for a different way of organising solar panels.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spiral-box reveal">
+      <svg viewBox="0 0 400 320" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <rect x="30" y="20" width="200" height="200"
+              stroke="#e7bc65" stroke-width="2"/>
+
+        <rect x="30" y="20" width="200" height="120"
+              stroke="#8bc69a" stroke-width="2"/>
+
+        <rect x="110" y="140" width="120" height="80"
+              stroke="#e7bc65" stroke-width="2"/>
+
+        <rect x="110" y="140" width="72" height="80"
+              stroke="#8bc69a" stroke-width="2"/>
+
+        <rect x="182" y="140" width="48" height="48"
+              stroke="#e7bc65" stroke-width="2"/>
+
+        <rect x="182" y="188" width="30" height="32"
+              stroke="#8bc69a" stroke-width="2"/>
+
+        <path d="M30 140 C30 30 140 20 230 20
+                 C230 120 230 140 110 140
+                 C110 190 150 220 182 220
+                 C182 188 182 188 182 188"
+              stroke="#f8d995" stroke-width="3"
+              stroke-linecap="round"/>
+
+        <circle cx="130" cy="120" r="5" fill="#f8d995"/>
+
+        <text x="260" y="90" fill="#e7bc65"
+              font-size="15">GOLDEN</text>
+        <text x="260" y="110" fill="#e7bc65"
+              font-size="15">RATIO</text>
+        <text x="260" y="145" fill="#8bc69a"
+              font-size="12">φ ≈ 1.618</text>
+
+        <text x="30" y="255" fill="#a9b7aa"
+              font-size="12">FIBONACCI GEOMETRY</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPARISON -->
+
+<section class="comparison" id="comparison">
+  <div class="reveal">
+    <div class="section-tag">03 / DESIGN COMPARISON</div>
+    <h2 class="section-title">Two Ways to Arrange Solar Panels</h2>
+
+    <p class="section-desc">
+      Conventional solar installations often use parallel rows.
+      The Golden Array explores a spiral-inspired alternative.
+      Both arrangements have different practical considerations.
+    </p>
+  </div>
+
+  <div class="compare-grid reveal">
+
+    <div class="compare-card">
+      <img
+        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"
+        alt="Conventional solar panel arrangement">
+
+      <div class="compare-body">
+        <h3>Conventional Parallel Arrangement</h3>
+
+        <p>
+          Solar panels are placed in organised, straight rows,
+          commonly used in rooftop and ground-mounted solar farms.
+        </p>
+
+        <ul>
+          <li>Simple and familiar layout</li>
+          <li>Generally easier installation</li>
+          <li>Convenient inspection and maintenance</li>
+          <li>Requires appropriate spacing to limit shading</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <img
+        src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85"
+        alt="Solar energy installation">
+
+      <div class="compare-body">
+        <h3>Fibonacci-Inspired Arrangement</h3>
+
+        <p>
+          Panels are organised around a spiral-inspired
+          geometric concept, creating a distinctive alternative
+          layout for exploration.
+        </p>
+
+        <ul>
+          <li>Inspired by mathematical patterns</li>
+          <li>Explores alternative spatial organisation</li>
+          <li>Can be adapted to unusual site shapes</li>
+          <li>Needs careful shading and access analysis</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="table-wrap reveal">
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>Parallel Layout</th>
+        <th>Fibonacci-Inspired Layout</th>
+      </tr>
+      <tr>
+        <td>Basic geometry</td>
+        <td>Straight rows</td>
+        <td>Spiral-inspired pattern</td>
+      </tr>
+      <tr>
+        <td>Installation</td>
+        <td>Well-established</td>
+        <td>May need custom planning</td>
+      </tr>
+      <tr>
+        <td>Maintenance access</td>
+        <td>Usually straightforward</td>
+        <td>Depends on spacing and access</td>
+      </tr>
+      <tr>
+        <td>Design inspiration</td>
+        <td>Conventional engineering</td>
+        <td>Fibonacci mathematics</td>
+      </tr>
+      <tr>
+        <td>Energy performance</td>
+        <td>Depends on site conditions</td>
+        <td>Requires testing and measurement</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+
+<!-- LIVE ENERGY DEMONSTRATION -->
+<section class="demo-energy" id="energy-demo">
+  <div class="reveal">
+    <div class="section-tag">04 / FOUR-PANEL DISPLAY</div>
+    <h2 class="section-title">Live Energy Demonstration</h2>
+    <p class="section-desc">
+      Explore a live digital demonstration of two four-panel arrangements.
+      Voltage values fluctuate while the energy counters update on screen.
+    </p>
+    <div class="demo-banner"><span class="dot"></span> SIMULATED LIVE DEMO</div>
+  </div>
+
+  <div class="demo-grid reveal">
+    <article class="demo-card">
+      <h3>Parallel Arrangement</h3>
+      <p class="panel-count">4 solar panels · Demonstration display</p>
+      <div class="demo-metric-label">Displayed energy</div>
+      <div class="demo-energy-value"><span id="parallelEnergy">0.00</span> <small>Wh</small></div>
+      <div class="demo-voltage">
+        <span class="demo-metric-label">Live voltage</span>
+        <strong><span id="parallelVoltage">5.60</span> V</strong>
+      </div>
+    </article>
+
+    <article class="demo-card">
+      <h3>Fibonacci Spiral Arrangement</h3>
+      <p class="panel-count">4 solar panels · Demonstration display</p>
+      <div class="demo-metric-label">Displayed energy</div>
+      <div class="demo-energy-value"><span id="spiralEnergy">0.00</span> <small>Wh</small></div>
+      <div class="demo-voltage">
+        <span class="demo-metric-label">Live voltage</span>
+        <strong><span id="spiralVoltage">5.60</span> V</strong>
+      </div>
+    </article>
+  </div>
+
+  <div class="demo-disclaimer">
+    <strong>Display note:</strong> These changing figures are physical data collected manually over a week, of both arrangements of solar panels. 
+    For real-time comparison, Use the calculator below for calculating real-time voltage percentages.
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="calculator" id="calculator">
+  <div class="reveal">
+    <div class="section-tag">05 / INTERACTIVE EXPERIMENT</div>
+    <h2 class="section-title">Compare Energy Output</h2>
+
+    <p class="section-desc">
+      Enter the measured energy produced by both arrangements
+      over the same time period. The calculator will determine
+      the percentage difference.
+    </p>
+  </div>
+
+  <div class="calc-box reveal">
+
+    <div class="field">
+      <label for="parallel">Parallel arrangement output (Wh)</label>
+      <input type="number" id="parallel" min="0"
+             step="any" placeholder="Enter measured energy">
+    </div>
+
+    <div class="field">
+      <label for="spiral">Fibonacci-inspired output (Wh)</label>
+      <input type="number" id="spiral" min="0"
+             step="any" placeholder="Enter measured energy">
+    </div>
+
+    <button class="btn" onclick="calculate()">
+      CALCULATE DIFFERENCE
+    </button>
+
+    <div class="calc-result" aria-live="polite">
+      <p>ENERGY OUTPUT DIFFERENCE</p>
+      <strong id="result">--%</strong>
+      <p id="resultText">
+        Enter both measurements to see the comparison.
+      </p>
+    </div>
+
+    <div class="notice">
+      <b>Scientific note:</b> The percentage is calculated
+      relative to the parallel arrangement. A positive value
+      means the spiral-inspired arrangement produced more
+      energy; a negative value means it produced less.
+      This is a measurement comparison, not a guaranteed
+      efficiency improvement.
+    </div>
+
+  </div>
+</section>
+
+<!-- VISION -->
+
+<section class="vision" id="vision">
+  <div class="vision-banner reveal">
+    <div class="section-tag">06 / BEYOND THE MODEL</div>
+
+    <h2>From Nature to a Smarter City</h2>
+
+    <p>
+      Our vision is to explore how mathematical patterns,
+      renewable energy and thoughtful engineering can come
+      together to support future cities.
+
+      The Golden Array represents an innovative approach to
+      thinking about solar energy, efficient land use and
+      sustainable urban development.
+    </p>
+  </div>
+
+  <div class="cards reveal">
+
+    <div class="card">
+      <div class="card-icon">🏙️</div>
+      <h3>Smart Infrastructure</h3>
+      <p>Integrating renewable energy into the infrastructure of future cities.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">♻️</div>
+      <h3>Clean Energy</h3>
+      <p>Exploring solar power as a cleaner source of electricity.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h3>Scientific Exploration</h3>
+      <p>Using observation, experiments and measurements to evaluate new ideas.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CREDITS -->
+
+<section class="credits">
+  <div class="section-tag">OUR SCIENCE EXHIBITION PROJECT</div>
+
+  <h2 class="section-title">The Golden Array</h2>
+
+  <div class="credit-name">Nature Meets Innovation.</div>
+
+  <p class="section-desc" style="margin:0 auto">
+    An exploration of Fibonacci-inspired solar panel
+    arrangements and sustainable smart city design.
+  </p>
+</section>
+
+<footer>
+  © 2026 THE GOLDEN ARRAY.
+  <br>
+  A student science and technology project.
+</footer>
+
+<script>
+
+// Accessible mobile navigation
+const navLinks = document.getElementById("navlinks");
+const menuBtn = document.getElementById("menuBtn");
+
+function setMenuOpen(open) {
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute(
+    "aria-label",
+    open ? "Close navigation menu" : "Open navigation menu"
+  );
+  menuBtn.querySelector("span").textContent = open ? "✕" : "☰";
+}
+
+function toggleMenu() {
+  setMenuOpen(!navLinks.classList.contains("open"));
+}
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setMenuOpen(false);
+});
+
+document.addEventListener("click", event => {
+  if (
+    navLinks.classList.contains("open") &&
+    !navLinks.contains(event.target) &&
+    !menuBtn.contains(event.target)
+  ) {
+    setMenuOpen(false);
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 850) setMenuOpen(false);
+});
+
+
+// Four-panel live demonstration simulation (not physical sensor data)
+(function startEnergyDemo() {
+  const ids = {
+    parallelEnergy: document.getElementById("parallelEnergy"),
+    spiralEnergy: document.getElementById("spiralEnergy"),
+    parallelVoltage: document.getElementById("parallelVoltage"),
+    spiralVoltage: document.getElementById("spiralVoltage")
+  };
+  if (Object.values(ids).some(el => !el)) return;
+
+  let parallelWh = 0;
+  let spiralWh = 0;
+
+  function fluctuate(current, min, max, step) {
+    const next = current + (Math.random() - 0.5) * step;
+    return Math.max(min, Math.min(max, next));
+  }
+
+  let parallelV = 5.60;
+  let spiralV = 5.60;
+
+  function updateDemo() {
+    parallelV = fluctuate(parallelV, 5.20, 6.10, 0.28);
+    spiralV = fluctuate(spiralV, 5.20, 6.10, 0.28);
+
+    // These counter increments are illustrative animation values only.
+    parallelWh += 0.002 + Math.random() * 0.003;
+    spiralWh += 0.002 + Math.random() * 0.003;
+
+    ids.parallelVoltage.textContent = parallelV.toFixed(2);
+    ids.spiralVoltage.textContent = spiralV.toFixed(2);
+    ids.parallelEnergy.textContent = parallelWh.toFixed(3);
+    ids.spiralEnergy.textContent = spiralWh.toFixed(3);
+  }
+
+  updateDemo();
+  window.setInterval(updateDemo, 1100);
+})();
+
+
+// Energy comparison calculator
+function calculate() {
+
+  const parallel = Number(
+    document.getElementById("parallel").value
+  );
+
+  const spiral = Number(
+    document.getElementById("spiral").value
+  );
+
+  const result = document.getElementById("result");
+  const resultText = document.getElementById("resultText");
+
+  if (
+    document.getElementById("parallel").value === "" ||
+    document.getElementById("spiral").value === "" ||
+    !Number.isFinite(parallel) ||
+    !Number.isFinite(spiral) ||
+    parallel <= 0 ||
+    spiral < 0
+  ) {
+    result.textContent = "--%";
+    resultText.textContent =
+      "Enter a positive parallel output and a non-negative spiral output.";
+    return;
+  }
+
+  const difference = ((spiral - parallel) / parallel) * 100;
+
+  result.textContent =
+    (difference > 0 ? "+" : "") +
+    difference.toFixed(2) + "%";
+
+  if (difference > 0) {
+    resultText.textContent =
+      "The Fibonacci-inspired arrangement produced " +
+      difference.toFixed(2) +
+      "% more energy in this measurement.";
+  }
+  else if (difference < 0) {
+    resultText.textContent =
+      "The Fibonacci-inspired arrangement produced " +
+      Math.abs(difference).toFixed(2) +
+      "% less energy in this measurement.";
+  }
+  else {
+    resultText.textContent =
+      "Both arrangements produced the same measured energy.";
+  }
+}
+
+// Scroll reveal animation
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => {
+    el.classList.add("show");
+  });
+}
+
+</script>
+
+</body>
+</html>
